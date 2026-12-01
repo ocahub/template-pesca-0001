@@ -1,0 +1,24 @@
+{
+  "name": "template-pesca-0001",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Template de loja de pesca 0001 Fisgada: e-commerce com banners, ofertas, vitrines escolhidas e categorias, com a loja do @ocahub/kit e seções editáveis no painel",
+  "scripts": {
+    "dev": "nuxt dev --port 3027",
+    "build": "nuxt build",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare",
+    "kit:sync": "npm --prefix ../rhfactor-kit run build && npm install --no-save --install-links ../rhfactor-kit --no-audit --no-fund",
+    "typecheck": "nuxt typecheck"
+  },
+  "dependencies": {
+    "@ocahub/kit": "^0.22.2",
+    "nuxt": "^4.5.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.5",
+    "typescript": "^5.9.0",
+    "vue-tsc": "^3.1.0"
+  }
+}

@@ -1,0 +1,2449 @@
+{
+  "id": "template-pesca-0001",
+  "name": "Pesca 0001 · Fisgada",
+  "version": "1.0.0",
+  "description": "Loja de pesca com cara de esporte: banners grandes que trocam sozinhos, faixa de ofertas com contagem regressiva, vitrines escolhidas a dedo (abas, carrossel, produto em destaque), categorias em mosaico e busca no topo. Azul elétrico, laranja de ação e Barlow Condensed.",
+  "cover": "preview.png",
+  "screenshot": "preview-full.jpg",
+  "modules": [
+    "sales:CreateProduct"
+  ],
+  "groups": [
+    "Topo",
+    "Loja",
+    "Conteúdo",
+    "Contato"
+  ],
+  "theme": {
+    "palettes": [
+      {
+        "id": "oceano",
+        "label": "Azul elétrico e laranja",
+        "primary": "#172ACA",
+        "primaryLight": "#2B47F0",
+        "primaryDark": "#073495",
+        "dark": "#0A1233",
+        "accent": "#FF5A1F",
+        "accentLight": "#FF7A2E",
+        "highlight": "#FFD23F",
+        "soft": "#EEF2FF",
+        "bg2": "#F5F3EE",
+        "ink": "#0B0F1A",
+        "ink2": "#4A5168"
+      },
+      {
+        "id": "recife",
+        "label": "Azul-petróleo e coral",
+        "primary": "#0E7C86",
+        "primaryLight": "#14A0AC",
+        "primaryDark": "#0A5A62",
+        "dark": "#082A2E",
+        "accent": "#FF6B57",
+        "accentLight": "#FF8A7A",
+        "highlight": "#FFE066",
+        "soft": "#E8F6F7",
+        "bg2": "#F4F1EA",
+        "ink": "#0B1416",
+        "ink2": "#4A5B5E"
+      },
+      {
+        "id": "noturno",
+        "label": "Preto e verde-limão",
+        "primary": "#1C1F26",
+        "primaryLight": "#343A46",
+        "primaryDark": "#000000",
+        "dark": "#0B0C10",
+        "accent": "#7BC00F",
+        "accentLight": "#93D92A",
+        "highlight": "#C6F432",
+        "soft": "#F0F2F5",
+        "bg2": "#F3F3F0",
+        "ink": "#0B0C10",
+        "ink2": "#50555F"
+      },
+      {
+        "id": "mangue",
+        "label": "Verde-mata e âmbar",
+        "primary": "#1F6E43",
+        "primaryLight": "#2A8C56",
+        "primaryDark": "#164F30",
+        "dark": "#0E2A1B",
+        "accent": "#E8890C",
+        "accentLight": "#F5A332",
+        "highlight": "#FFD166",
+        "soft": "#EAF5EE",
+        "bg2": "#F5F2EA",
+        "ink": "#0D1A12",
+        "ink2": "#4C5E53"
+      }
+    ],
+    "fonts": [
+      {
+        "id": "barlow",
+        "label": "Esportiva (Barlow Condensed + Barlow)",
+        "display": "'Barlow Condensed', Impact, 'Arial Narrow', sans-serif",
+        "body": "'Barlow', system-ui, sans-serif"
+      },
+      {
+        "id": "oswald",
+        "label": "Robusta (Oswald + Inter)",
+        "display": "'Oswald', Impact, 'Arial Narrow', sans-serif",
+        "body": "'Inter', system-ui, sans-serif"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "type": "header",
+      "label": "Cabeçalho",
+      "group": "Global",
+      "global": true,
+      "description": "Faixa de avisos correndo, marca, busca de produtos, WhatsApp, conta, carrinho e a barra de categorias (com o painel de fotos). Aparece em todas as páginas.",
+      "skeleton": [
+        "@dark text:1",
+        "logo search nav",
+        "@soft nav"
+      ],
+      "fields": [
+        {
+          "key": "notices",
+          "label": "Avisos do topo",
+          "type": "area",
+          "optional": true,
+          "help": "Um por linha; eles correm na faixa escura. Entre *asteriscos* sai em destaque. Ex.: *Frete grátis* acima de R$ 199. Vazio: sem faixa."
+        },
+        {
+          "key": "logoImage",
+          "label": "Logotipo (imagem)",
+          "type": "image",
+          "optional": true,
+          "help": "Sem imagem, vale o logotipo da loja; sem ele, o nome em letra de título."
+        },
+        {
+          "key": "logo",
+          "label": "Nome da marca",
+          "type": "text",
+          "optional": true,
+          "help": "Vazio: o nome da loja."
+        },
+        {
+          "key": "searchPlaceholder",
+          "label": "Texto da busca",
+          "type": "text",
+          "help": "Ex.: Busque por jig, chicote, bóia…"
+        },
+        {
+          "key": "contactLabel",
+          "label": "Rótulo do WhatsApp",
+          "type": "text",
+          "optional": true,
+          "help": "Aparece acima do número (se a loja tiver WhatsApp). Ex.: Atendimento."
+        },
+        {
+          "key": "typesLabel",
+          "label": "Botão do painel de fotos",
+          "type": "text",
+          "optional": true,
+          "help": "Ex.: Tipo de pescaria. Vazio (e sem itens): sem o botão."
+        },
+        {
+          "key": "types",
+          "label": "Itens do painel de fotos",
+          "type": "items",
+          "min": 0,
+          "max": 6,
+          "itemTitle": "label",
+          "fields": [
+            {
+              "key": "image",
+              "label": "Foto (3:2)",
+              "type": "image"
+            },
+            {
+              "key": "label",
+              "label": "Nome",
+              "type": "text"
+            },
+            {
+              "key": "link",
+              "label": "Link",
+              "type": "text",
+              "help": "Ex.: /ofertas, /loja, /produto/kit-praia ou um endereço completo. Vazio: abre o WhatsApp da loja (se houver)."
+            }
+          ],
+          "newItem": {
+            "image": "/_template/img/praia-vara.jpg",
+            "label": "Nova categoria",
+            "link": "/loja"
+          }
+        },
+        {
+          "key": "menu",
+          "label": "Menu de categorias",
+          "type": "items",
+          "min": 0,
+          "max": 12,
+          "itemTitle": "label",
+          "fields": [
+            {
+              "key": "label",
+              "label": "Texto",
+              "type": "text"
+            },
+            {
+              "key": "link",
+              "label": "Link",
+              "type": "text",
+              "help": "Ex.: /ofertas, /loja, /produto/kit-praia ou um endereço completo. Vazio: abre o WhatsApp da loja (se houver)."
+            },
+            {
+              "key": "style",
+              "label": "Estilo",
+              "type": "select",
+              "options": [
+                {
+                  "value": "normal",
+                  "label": "Normal"
+                },
+                {
+                  "value": "destaque",
+                  "label": "Destaque (cor de ação)"
+                }
+              ]
+            }
+          ],
+          "newItem": {
+            "label": "Nova categoria",
+            "link": "/loja",
+            "style": "normal"
+          }
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "label": "Banner principal",
+      "group": "Topo",
+      "description": "Até 5 banners de foto inteira que trocam sozinhos: etiqueta, título grande, texto e dois botões. Selo redondo opcional por cima.",
+      "skeleton": [
+        "@image eyebrow title:lg text:2 buttons"
+      ],
+      "fields": [
+        {
+          "key": "slides",
+          "label": "Banners",
+          "type": "items",
+          "min": 1,
+          "max": 5,
+          "itemTitle": "title",
+          "fields": [
+            {
+              "key": "image",
+              "label": "Foto (horizontal, 1800 px)",
+              "type": "image"
+            },
+            {
+              "key": "imageAlt",
+              "label": "Descrição da foto",
+              "type": "text",
+              "optional": true
+            },
+            {
+              "key": "tag",
+              "label": "Etiqueta",
+              "type": "text",
+              "optional": true
+            },
+            {
+              "key": "title",
+              "label": "Título",
+              "type": "text",
+              "help": "Entre *asteriscos* sai na cor de destaque. Ex.: Do arremesso à *fisgada*."
+            },
+            {
+              "key": "text",
+              "label": "Texto",
+              "type": "area",
+              "optional": true
+            },
+            {
+              "key": "button",
+              "label": "Botão principal",
+              "type": "text",
+              "optional": true
+            },
+            {
+              "key": "link",
+              "label": "Link do botão",
+              "type": "text",
+              "help": "Ex.: /ofertas, /loja, /produto/kit-praia ou um endereço completo. Vazio: abre o WhatsApp da loja (se houver)."
+            },
+            {
+              "key": "button2",
+              "label": "Botão secundário",
+              "type": "text",
+              "optional": true
+            },
+            {
+              "key": "link2",
+              "label": "Link do botão secundário",
+              "type": "text",
+              "help": "Ex.: /ofertas, /loja, /produto/kit-praia ou um endereço completo. Vazio: abre o WhatsApp da loja (se houver)."
+            }
+          ],
+          "newItem": {
+            "image": "/_template/img/vara-mar.jpg",
+            "imageAlt": "",
+            "tag": "Novidade",
+            "title": "Novo *banner*",
+            "text": "Conte a novidade em uma frase.",
+            "button": "Ver produtos",
+            "link": "/loja",
+            "button2": "",
+            "link2": ""
+          }
+        },
+        {
+          "key": "seconds",
+          "label": "Tempo de cada banner",
+          "type": "select",
+          "options": [
+            {
+              "value": "6",
+              "label": "6 segundos"
+            },
+            {
+              "value": "4",
+              "label": "4 segundos"
+            },
+            {
+              "value": "8",
+              "label": "8 segundos"
+            },
+            {
+              "value": "10",
+              "label": "10 segundos"
+            }
+          ]
+        },
+        {
+          "key": "badgeTop",
+          "label": "Selo: linha de cima",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "badgeValue",
+          "label": "Selo: destaque",
+          "type": "text",
+          "optional": true,
+          "help": "Ex.: 10%. Vazio: sem selo."
+        },
+        {
+          "key": "badgeBottom",
+          "label": "Selo: linha de baixo",
+          "type": "text",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "type": "perks",
+      "label": "Faixa de benefícios",
+      "group": "Topo",
+      "description": "Até 5 benefícios com ícone (entrega, pagamento, compra segura), numa faixa logo abaixo do banner.",
+      "skeleton": [
+        "icons:5"
+      ],
+      "fields": [
+        {
+          "key": "items",
+          "label": "Benefícios",
+          "type": "items",
+          "min": 1,
+          "max": 5,
+          "itemTitle": "title",
+          "fields": [
+            {
+              "key": "icon",
+              "label": "Ícone",
+              "type": "select",
+              "options": [
+                {
+                  "value": "fabrica",
+                  "label": "Fábrica"
+                },
+                {
+                  "value": "caminhao",
+                  "label": "Caminhão (entrega)"
+                },
+                {
+                  "value": "pix",
+                  "label": "PIX"
+                },
+                {
+                  "value": "cartao",
+                  "label": "Cartão"
+                },
+                {
+                  "value": "local",
+                  "label": "Alfinete (local)"
+                },
+                {
+                  "value": "escudo",
+                  "label": "Escudo (compra segura)"
+                },
+                {
+                  "value": "troca",
+                  "label": "Setas (troca)"
+                },
+                {
+                  "value": "anzol",
+                  "label": "Anzol"
+                },
+                {
+                  "value": "peixe",
+                  "label": "Peixe"
+                },
+                {
+                  "value": "relogio",
+                  "label": "Relógio"
+                },
+                {
+                  "value": "estrela",
+                  "label": "Estrela"
+                },
+                {
+                  "value": "presente",
+                  "label": "Presente"
+                }
+              ]
+            },
+            {
+              "key": "title",
+              "label": "Título",
+              "type": "text"
+            },
+            {
+              "key": "text",
+              "label": "Texto curto",
+              "type": "text"
+            }
+          ],
+          "newItem": {
+            "icon": "escudo",
+            "title": "Compra segura",
+            "text": "Seus dados protegidos"
+          }
+        }
+      ]
+    },
+    {
+      "type": "types",
+      "label": "Cartões com foto",
+      "group": "Loja",
+      "description": "Cartões altos com foto e título grande (tipos de pescaria, linhas, coleções), cada um levando a uma página.",
+      "skeleton": [
+        "eyebrow title",
+        "gallery:5"
+      ],
+      "fields": [
+        {
+          "key": "anchor",
+          "label": "Âncora",
+          "type": "text",
+          "optional": true,
+          "help": "Um nome sem espaços (ex.: ofertas) para links como /#ofertas."
+        },
+        {
+          "key": "eyebrow",
+          "label": "Chamada pequena",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "title",
+          "label": "Título",
+          "type": "text",
+          "help": "Entre *asteriscos* sai na cor de destaque. Ex.: Do arremesso à *fisgada*."
+        },
+        {
+          "key": "more",
+          "label": "Link \"ver mais\"",
+          "type": "text",
+          "optional": true,
+          "help": "Ex.: Ver todos. Vazio: sem link."
+        },
+        {
+          "key": "moreLink",
+          "label": "Endereço do \"ver mais\"",
+          "type": "text",
+          "optional": true,
+          "help": "Ex.: /ofertas, /loja, /produto/kit-praia ou um endereço completo. Vazio: abre o WhatsApp da loja (se houver)."
+        },
+        {
+          "key": "items",
+          "label": "Cartões",
+          "type": "items",
+          "min": 1,
+          "max": 6,
+          "itemTitle": "title",
+          "fields": [
+            {
+              "key": "image",
+              "label": "Foto (vertical)",
+              "type": "image"
+            },
+            {
+              "key": "imageAlt",
+              "label": "Descrição da foto",
+              "type": "text",
+              "optional": true
+            },
+            {
+              "key": "title",
+              "label": "Título",
+              "type": "text"
+            },
+            {
+              "key": "subtitle",
+              "label": "Linha de apoio",
+              "type": "text",
+              "optional": true
+            },
+            {
+              "key": "link",
+              "label": "Link",
+              "type": "text",
+              "help": "Ex.: /ofertas, /loja, /produto/kit-praia ou um endereço completo. Vazio: abre o WhatsApp da loja (se houver)."
+            }
+          ],
+          "newItem": {
+            "image": "/_template/img/praia-vara.jpg",
+            "title": "Novo",
+            "subtitle": "Ver produtos",
+            "link": "/loja"
+          }
+        }
+      ]
+    },
+    {
+      "type": "deals",
+      "label": "Ofertas com contagem regressiva",
+      "group": "Loja",
+      "description": "Faixa colorida com o relógio até o fim da promoção e o carrossel dos produtos em oferta, com o preço antigo riscado e o selo de desconto.",
+      "skeleton": [
+        "@dark eyebrow title | stats:4",
+        "@dark products:5"
+      ],
+      "fields": [
+        {
+          "key": "anchor",
+          "label": "Âncora",
+          "type": "text",
+          "optional": true,
+          "help": "Um nome sem espaços (ex.: ofertas) para links como /#ofertas."
+        },
+        {
+          "key": "eyebrow",
+          "label": "Chamada pequena",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "title",
+          "label": "Título",
+          "type": "text",
+          "help": "Entre *asteriscos* sai na cor de destaque. Ex.: Do arremesso à *fisgada*."
+        },
+        {
+          "key": "subtitle",
+          "label": "Texto",
+          "type": "area",
+          "optional": true
+        },
+        {
+          "key": "products",
+          "label": "Produtos",
+          "type": "area",
+          "optional": true,
+          "help": "Um produto por linha: o endereço dele no site (ex.: /produto/chicote-de-praia) ou só o final. Para mostrar desconto, o preço antigo depois de uma barra: chicote-de-praia | 19,90. Vazio: os primeiros produtos da loja."
+        },
+        {
+          "key": "count",
+          "label": "Quantos no máximo",
+          "type": "select",
+          "options": [
+            {
+              "value": "5",
+              "label": "5"
+            },
+            {
+              "value": "10",
+              "label": "10"
+            },
+            {
+              "value": "15",
+              "label": "15"
+            },
+            {
+              "value": "20",
+              "label": "20"
+            }
+          ]
+        },
+        {
+          "key": "layout",
+          "label": "Formato",
+          "type": "select",
+          "options": [
+            {
+              "value": "carrossel",
+              "label": "Carrossel (rola para o lado)"
+            },
+            {
+              "value": "grade",
+              "label": "Grade"
+            }
+          ]
+        },
+        {
+          "key": "ends",
+          "label": "Fim da promoção",
+          "type": "select",
+          "options": [
+            {
+              "value": "domingo",
+              "label": "Todo domingo, 23h59 (oferta da semana)"
+            },
+            {
+              "value": "mes",
+              "label": "Último dia do mês"
+            },
+            {
+              "value": "data",
+              "label": "Uma data (abaixo)"
+            },
+            {
+              "value": "nenhum",
+              "label": "Sem relógio"
+            }
+          ]
+        },
+        {
+          "key": "endDate",
+          "label": "Data do fim",
+          "type": "text",
+          "optional": true,
+          "help": "Só com \"Uma data\": AAAA-MM-DD, ex.: 2026-12-24."
+        },
+        {
+          "key": "tone",
+          "label": "Cor da faixa",
+          "type": "select",
+          "options": [
+            {
+              "value": "destaque",
+              "label": "Cor de ação (laranja)"
+            },
+            {
+              "value": "marca",
+              "label": "Cor da marca"
+            },
+            {
+              "value": "escuro",
+              "label": "Escura"
+            }
+          ]
+        },
+        {
+          "key": "watermark",
+          "label": "Palavra gigante ao fundo",
+          "type": "text",
+          "optional": true,
+          "help": "Ex.: OFERTAS. Vazio: sem."
+        }
+      ]
+    },
+    {
+      "type": "duo",
+      "label": "Dois banners",
+      "group": "Topo",
+      "description": "Dois banners lado a lado (o primeiro mais largo), com foto, chamada, título, texto e botão.",
+      "skeleton": [
+        "@soft image | image"
+      ],
+      "fields": [
+        {
+          "key": "items",
+          "label": "Banners",
+          "type": "items",
+          "min": 1,
+          "max": 2,
+          "itemTitle": "title",
+          "fields": [
+            {
+              "key": "image",
+              "label": "Foto",
+              "type": "image"
+            },
+            {
+              "key": "imageAlt",
+              "label": "Descrição da foto",
+              "type": "text",
+              "optional": true
+            },
+            {
+              "key": "focus",
+              "label": "Foco da foto",
+              "type": "text",
+              "optional": true,
+              "help": "Ex.: center 30% (mais para cima). Vazio: centro."
+            },
+            {
+              "key": "eyebrow",
+              "label": "Chamada",
+              "type": "text",
+              "optional": true
+            },
+            {
+              "key": "title",
+              "label": "Título",
+              "type": "text",
+              "help": "Entre *asteriscos* sai na cor de destaque. Ex.: Do arremesso à *fisgada*."
+            },
+            {
+              "key": "text",
+              "label": "Texto",
+              "type": "area",
+              "optional": true
+            },
+            {
+              "key": "button",
+              "label": "Botão",
+              "type": "text",
+              "optional": true
+            },
+            {
+              "key": "link",
+              "label": "Link",
+              "type": "text",
+              "help": "Ex.: /ofertas, /loja, /produto/kit-praia ou um endereço completo. Vazio: abre o WhatsApp da loja (se houver)."
+            },
+            {
+              "key": "style",
+              "label": "Estilo",
+              "type": "select",
+              "options": [
+                {
+                  "value": "escuro",
+                  "label": "Escuro"
+                },
+                {
+                  "value": "marca",
+                  "label": "Cor da marca"
+                }
+              ]
+            }
+          ],
+          "newItem": {
+            "image": "/_template/img/iscas.jpg",
+            "eyebrow": "",
+            "title": "Novo *banner*",
+            "text": "",
+            "button": "Ver",
+            "link": "/loja",
+            "style": "escuro"
+          }
+        }
+      ]
+    },
+    {
+      "type": "tabs",
+      "label": "Vitrine com abas",
+      "group": "Loja",
+      "description": "Grade de produtos com abas (Mais vendidos, Lançamentos, Destaques…): cada aba é uma lista escolhida, com um selo opcional nos cartões.",
+      "skeleton": [
+        "eyebrow title | chips:3",
+        "products:5"
+      ],
+      "fields": [
+        {
+          "key": "anchor",
+          "label": "Âncora",
+          "type": "text",
+          "optional": true,
+          "help": "Um nome sem espaços (ex.: ofertas) para links como /#ofertas."
+        },
+        {
+          "key": "eyebrow",
+          "label": "Chamada pequena",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "title",
+          "label": "Título",
+          "type": "text",
+          "help": "Entre *asteriscos* sai na cor de destaque. Ex.: Do arremesso à *fisgada*."
+        },
+        {
+          "key": "count",
+          "label": "Quantos no máximo",
+          "type": "select",
+          "options": [
+            {
+              "value": "5",
+              "label": "5"
+            },
+            {
+              "value": "10",
+              "label": "10"
+            },
+            {
+              "value": "15",
+              "label": "15"
+            },
+            {
+              "value": "20",
+              "label": "20"
+            }
+          ]
+        },
+        {
+          "key": "tabs",
+          "label": "Abas",
+          "type": "items",
+          "min": 1,
+          "max": 4,
+          "itemTitle": "label",
+          "fields": [
+            {
+              "key": "label",
+              "label": "Nome da aba",
+              "type": "text"
+            },
+            {
+              "key": "flag",
+              "label": "Selo nos cartões",
+              "type": "text",
+              "optional": true,
+              "help": "Ex.: Lançamento. Vazio: sem selo."
+            },
+            {
+              "key": "products",
+              "label": "Produtos",
+              "type": "area",
+              "optional": true,
+              "help": "Um produto por linha: o endereço dele no site (ex.: /produto/chicote-de-praia) ou só o final. Para mostrar desconto, o preço antigo depois de uma barra: chicote-de-praia | 19,90. Vazio: os primeiros produtos da loja."
+            }
+          ],
+          "newItem": {
+            "label": "Nova aba",
+            "flag": "",
+            "products": ""
+          }
+        }
+      ]
+    },
+    {
+      "type": "spotlight",
+      "label": "Produto em destaque",
+      "group": "Loja",
+      "description": "Um produto em destaque numa faixa escura: as fotos dele, um selo, título, texto, vantagens com ✓, o preço atual (e o antigo, riscado) e o botão Comprar.",
+      "skeleton": [
+        "@dark image | eyebrow title:lg text:2 items:3 buttons"
+      ],
+      "fields": [
+        {
+          "key": "anchor",
+          "label": "Âncora",
+          "type": "text",
+          "optional": true,
+          "help": "Um nome sem espaços (ex.: ofertas) para links como /#ofertas."
+        },
+        {
+          "key": "product",
+          "label": "Produto",
+          "type": "text",
+          "optional": true,
+          "help": "O endereço do produto (ex.: /produto/kit-praia) ou só o final. Vazio: o primeiro da loja."
+        },
+        {
+          "key": "oldPrice",
+          "label": "Preço antigo (riscado)",
+          "type": "text",
+          "optional": true,
+          "help": "Ex.: 159,90. Vazio ou menor que o atual: sem preço riscado."
+        },
+        {
+          "key": "seal",
+          "label": "Selo redondo",
+          "type": "text",
+          "optional": true,
+          "help": "Ex.: -25% (quebra de linha vale). Vazio: sem selo."
+        },
+        {
+          "key": "eyebrow",
+          "label": "Chamada pequena",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "title",
+          "label": "Título (vazio: o nome do produto)",
+          "type": "text",
+          "help": "Entre *asteriscos* sai na cor de destaque. Ex.: Do arremesso à *fisgada*.",
+          "optional": true
+        },
+        {
+          "key": "text",
+          "label": "Texto",
+          "type": "area",
+          "optional": true
+        },
+        {
+          "key": "bullets",
+          "label": "Vantagens",
+          "type": "items",
+          "min": 0,
+          "max": 5,
+          "itemTitle": "label",
+          "fields": [
+            {
+              "key": "label",
+              "label": "Vantagem",
+              "type": "text"
+            }
+          ],
+          "newItem": {
+            "label": "Nova vantagem"
+          }
+        },
+        {
+          "key": "button",
+          "label": "Texto do botão Comprar",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "button2",
+          "label": "Texto do botão de detalhes",
+          "type": "text",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "type": "mosaic",
+      "label": "Categorias em mosaico",
+      "group": "Loja",
+      "description": "Blocos coloridos (alguns grandes) com título, linha de apoio e a foto de um produto no canto, cada um levando a uma página.",
+      "skeleton": [
+        "eyebrow title",
+        "cards:4"
+      ],
+      "fields": [
+        {
+          "key": "anchor",
+          "label": "Âncora",
+          "type": "text",
+          "optional": true,
+          "help": "Um nome sem espaços (ex.: ofertas) para links como /#ofertas."
+        },
+        {
+          "key": "eyebrow",
+          "label": "Chamada pequena",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "title",
+          "label": "Título",
+          "type": "text",
+          "help": "Entre *asteriscos* sai na cor de destaque. Ex.: Do arremesso à *fisgada*."
+        },
+        {
+          "key": "more",
+          "label": "Link \"ver mais\"",
+          "type": "text",
+          "optional": true,
+          "help": "Ex.: Ver todos. Vazio: sem link."
+        },
+        {
+          "key": "moreLink",
+          "label": "Endereço do \"ver mais\"",
+          "type": "text",
+          "optional": true,
+          "help": "Ex.: /ofertas, /loja, /produto/kit-praia ou um endereço completo. Vazio: abre o WhatsApp da loja (se houver)."
+        },
+        {
+          "key": "items",
+          "label": "Blocos",
+          "type": "items",
+          "min": 1,
+          "max": 8,
+          "itemTitle": "title",
+          "fields": [
+            {
+              "key": "title",
+              "label": "Título",
+              "type": "text"
+            },
+            {
+              "key": "subtitle",
+              "label": "Linha de apoio",
+              "type": "text",
+              "optional": true
+            },
+            {
+              "key": "link",
+              "label": "Link",
+              "type": "text",
+              "help": "Ex.: /ofertas, /loja, /produto/kit-praia ou um endereço completo. Vazio: abre o WhatsApp da loja (se houver)."
+            },
+            {
+              "key": "product",
+              "label": "Foto de qual produto",
+              "type": "text",
+              "optional": true,
+              "help": "O endereço do produto (a foto dele vai no canto)."
+            },
+            {
+              "key": "image",
+              "label": "Ou uma imagem própria",
+              "type": "image",
+              "optional": true,
+              "help": "PNG com fundo branco ou transparente."
+            },
+            {
+              "key": "color",
+              "label": "Cor",
+              "type": "select",
+              "options": [
+                {
+                  "value": "azul",
+                  "label": "Azul claro"
+                },
+                {
+                  "value": "laranja",
+                  "label": "Laranja claro"
+                },
+                {
+                  "value": "amarelo",
+                  "label": "Amarelo claro"
+                },
+                {
+                  "value": "verde",
+                  "label": "Verde claro"
+                },
+                {
+                  "value": "cinza",
+                  "label": "Cinza"
+                },
+                {
+                  "value": "marca",
+                  "label": "Cor da marca"
+                }
+              ]
+            },
+            {
+              "key": "size",
+              "label": "Tamanho",
+              "type": "select",
+              "options": [
+                {
+                  "value": "normal",
+                  "label": "Normal"
+                },
+                {
+                  "value": "grande",
+                  "label": "Grande (duas linhas)"
+                }
+              ]
+            }
+          ],
+          "newItem": {
+            "title": "Nova",
+            "subtitle": "Ver produtos",
+            "link": "/loja",
+            "product": "",
+            "image": "",
+            "color": "azul",
+            "size": "normal"
+          }
+        }
+      ]
+    },
+    {
+      "type": "band",
+      "label": "Banner largo com números",
+      "group": "Conteúdo",
+      "description": "Faixa de largura total com foto e a cor da marca por cima: chamada, título, texto, dois botões e até 4 números (fabricante, revenda, história).",
+      "skeleton": [
+        "@image eyebrow title:lg text:2 buttons | stats:2 stats:2"
+      ],
+      "fields": [
+        {
+          "key": "anchor",
+          "label": "Âncora",
+          "type": "text",
+          "optional": true,
+          "help": "Um nome sem espaços (ex.: ofertas) para links como /#ofertas."
+        },
+        {
+          "key": "image",
+          "label": "Foto de fundo",
+          "type": "image"
+        },
+        {
+          "key": "imageAlt",
+          "label": "Descrição da foto",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "focus",
+          "label": "Foco da foto",
+          "type": "text",
+          "optional": true,
+          "help": "Ex.: center 40%. Vazio: centro."
+        },
+        {
+          "key": "eyebrow",
+          "label": "Chamada pequena",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "title",
+          "label": "Título",
+          "type": "text",
+          "help": "Entre *asteriscos* sai na cor de destaque. Ex.: Do arremesso à *fisgada*."
+        },
+        {
+          "key": "text",
+          "label": "Texto",
+          "type": "area",
+          "optional": true
+        },
+        {
+          "key": "button",
+          "label": "Botão principal",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "link",
+          "label": "Link do botão",
+          "type": "text",
+          "help": "Ex.: /ofertas, /loja, /produto/kit-praia ou um endereço completo. Vazio: abre o WhatsApp da loja (se houver)."
+        },
+        {
+          "key": "button2",
+          "label": "Botão secundário",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "link2",
+          "label": "Link do botão secundário",
+          "type": "text",
+          "help": "Ex.: /ofertas, /loja, /produto/kit-praia ou um endereço completo. Vazio: abre o WhatsApp da loja (se houver)."
+        },
+        {
+          "key": "stats",
+          "label": "Números",
+          "type": "items",
+          "min": 0,
+          "max": 4,
+          "itemTitle": "value",
+          "fields": [
+            {
+              "key": "value",
+              "label": "Número",
+              "type": "text"
+            },
+            {
+              "key": "label",
+              "label": "Detalhe",
+              "type": "text"
+            }
+          ],
+          "newItem": {
+            "value": "100%",
+            "label": "detalhe"
+          }
+        }
+      ]
+    },
+    {
+      "type": "rail",
+      "label": "Carrossel de produtos",
+      "group": "Loja",
+      "description": "Uma lista escolhida de produtos (novidades, uma linha, uma coleção) em carrossel ou grade, com selo opcional.",
+      "skeleton": [
+        "eyebrow title",
+        "products:5"
+      ],
+      "fields": [
+        {
+          "key": "anchor",
+          "label": "Âncora",
+          "type": "text",
+          "optional": true,
+          "help": "Um nome sem espaços (ex.: ofertas) para links como /#ofertas."
+        },
+        {
+          "key": "eyebrow",
+          "label": "Chamada pequena",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "title",
+          "label": "Título",
+          "type": "text",
+          "help": "Entre *asteriscos* sai na cor de destaque. Ex.: Do arremesso à *fisgada*."
+        },
+        {
+          "key": "more",
+          "label": "Link \"ver mais\"",
+          "type": "text",
+          "optional": true,
+          "help": "Ex.: Ver todos. Vazio: sem link."
+        },
+        {
+          "key": "moreLink",
+          "label": "Endereço do \"ver mais\"",
+          "type": "text",
+          "optional": true,
+          "help": "Ex.: /ofertas, /loja, /produto/kit-praia ou um endereço completo. Vazio: abre o WhatsApp da loja (se houver)."
+        },
+        {
+          "key": "products",
+          "label": "Produtos",
+          "type": "area",
+          "optional": true,
+          "help": "Um produto por linha: o endereço dele no site (ex.: /produto/chicote-de-praia) ou só o final. Para mostrar desconto, o preço antigo depois de uma barra: chicote-de-praia | 19,90. Vazio: os primeiros produtos da loja."
+        },
+        {
+          "key": "count",
+          "label": "Quantos no máximo",
+          "type": "select",
+          "options": [
+            {
+              "value": "5",
+              "label": "5"
+            },
+            {
+              "value": "10",
+              "label": "10"
+            },
+            {
+              "value": "15",
+              "label": "15"
+            },
+            {
+              "value": "20",
+              "label": "20"
+            }
+          ]
+        },
+        {
+          "key": "layout",
+          "label": "Formato",
+          "type": "select",
+          "options": [
+            {
+              "value": "carrossel",
+              "label": "Carrossel (rola para o lado)"
+            },
+            {
+              "value": "grade",
+              "label": "Grade"
+            }
+          ]
+        },
+        {
+          "key": "flag",
+          "label": "Selo nos cartões",
+          "type": "text",
+          "optional": true,
+          "help": "Ex.: Lançamento."
+        },
+        {
+          "key": "tone",
+          "label": "Fundo",
+          "type": "select",
+          "options": [
+            {
+              "value": "branco",
+              "label": "Branco"
+            },
+            {
+              "value": "areia",
+              "label": "Areia"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "grid",
+      "label": "Grade de produtos",
+      "group": "Loja",
+      "description": "Todos os produtos escolhidos, em grade: é a seção das páginas de categoria (Jigs, Chicotes…) e de promoção.",
+      "skeleton": [
+        "title",
+        "products:5",
+        "products:5"
+      ],
+      "fields": [
+        {
+          "key": "anchor",
+          "label": "Âncora",
+          "type": "text",
+          "optional": true,
+          "help": "Um nome sem espaços (ex.: ofertas) para links como /#ofertas."
+        },
+        {
+          "key": "eyebrow",
+          "label": "Chamada pequena",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "title",
+          "label": "Título",
+          "type": "text",
+          "help": "Entre *asteriscos* sai na cor de destaque. Ex.: Do arremesso à *fisgada*.",
+          "optional": true
+        },
+        {
+          "key": "subtitle",
+          "label": "Texto",
+          "type": "area",
+          "optional": true
+        },
+        {
+          "key": "products",
+          "label": "Produtos",
+          "type": "area",
+          "optional": true,
+          "help": "Um produto por linha: o endereço dele no site (ex.: /produto/chicote-de-praia) ou só o final. Para mostrar desconto, o preço antigo depois de uma barra: chicote-de-praia | 19,90. Vazio: todos os produtos da loja."
+        },
+        {
+          "key": "flag",
+          "label": "Selo nos cartões",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "button",
+          "label": "Botão para todos os produtos",
+          "type": "text",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "type": "social",
+      "label": "Instagram e YouTube",
+      "group": "Conteúdo",
+      "description": "Chamada com o @ da loja, botões para o Instagram (dos Contatos do site) e o YouTube e uma grade de 6 fotos.",
+      "skeleton": [
+        "eyebrow title | buttons",
+        "gallery:6"
+      ],
+      "fields": [
+        {
+          "key": "anchor",
+          "label": "Âncora",
+          "type": "text",
+          "optional": true,
+          "help": "Um nome sem espaços (ex.: ofertas) para links como /#ofertas."
+        },
+        {
+          "key": "eyebrow",
+          "label": "Chamada pequena",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "title",
+          "label": "Título",
+          "type": "text",
+          "help": "Entre *asteriscos* sai na cor de destaque. Ex.: Do arremesso à *fisgada*."
+        },
+        {
+          "key": "instagramButton",
+          "label": "Botão do Instagram",
+          "type": "text",
+          "optional": true,
+          "help": "Aparece se a loja tiver Instagram nos Contatos do site."
+        },
+        {
+          "key": "youtube",
+          "label": "Canal do YouTube (endereço)",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "youtubeButton",
+          "label": "Botão do YouTube",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "photos",
+          "label": "Fotos",
+          "type": "items",
+          "min": 0,
+          "max": 6,
+          "itemTitle": "imageAlt",
+          "fields": [
+            {
+              "key": "image",
+              "label": "Foto (quadrada)",
+              "type": "image"
+            },
+            {
+              "key": "imageAlt",
+              "label": "Descrição",
+              "type": "text",
+              "optional": true
+            },
+            {
+              "key": "link",
+              "label": "Link do post",
+              "type": "text",
+              "optional": true
+            },
+            {
+              "key": "video",
+              "label": "É vídeo?",
+              "type": "select",
+              "options": [
+                {
+                  "value": "nao",
+                  "label": "Não"
+                },
+                {
+                  "value": "sim",
+                  "label": "Sim (mostra ▶)"
+                }
+              ]
+            }
+          ],
+          "newItem": {
+            "image": "/_template/img/barco.jpg",
+            "imageAlt": "",
+            "link": "",
+            "video": "nao"
+          }
+        }
+      ]
+    },
+    {
+      "type": "boxes",
+      "label": "Duas caixas",
+      "group": "Contato",
+      "description": "À esquerda, uma caixa clara com etiquetas (pontos de venda, cidades); à direita, uma na cor da marca com o convite (revenda, WhatsApp).",
+      "skeleton": [
+        "@soft eyebrow title text:1 chips:6 button | @dark eyebrow title text:2 button"
+      ],
+      "fields": [
+        {
+          "key": "anchor",
+          "label": "Âncora",
+          "type": "text",
+          "optional": true,
+          "help": "Um nome sem espaços (ex.: ofertas) para links como /#ofertas."
+        },
+        {
+          "key": "leftEyebrow",
+          "label": "Esquerda: chamada",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "leftTitle",
+          "label": "Esquerda: título",
+          "type": "text",
+          "help": "Entre *asteriscos* sai na cor de destaque. Ex.: Do arremesso à *fisgada*."
+        },
+        {
+          "key": "leftText",
+          "label": "Esquerda: texto",
+          "type": "area",
+          "optional": true
+        },
+        {
+          "key": "chips",
+          "label": "Esquerda: etiquetas",
+          "type": "area",
+          "optional": true,
+          "help": "Uma por linha. Ex.: São Paulo"
+        },
+        {
+          "key": "leftButton",
+          "label": "Esquerda: botão",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "leftLink",
+          "label": "Esquerda: link do botão",
+          "type": "text",
+          "help": "Ex.: /ofertas, /loja, /produto/kit-praia ou um endereço completo. Vazio: abre o WhatsApp da loja (se houver)."
+        },
+        {
+          "key": "rightEyebrow",
+          "label": "Direita: chamada",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "rightTitle",
+          "label": "Direita: título",
+          "type": "text",
+          "help": "Entre *asteriscos* sai na cor de destaque. Ex.: Do arremesso à *fisgada*."
+        },
+        {
+          "key": "rightText",
+          "label": "Direita: texto",
+          "type": "area",
+          "optional": true
+        },
+        {
+          "key": "rightButton",
+          "label": "Direita: botão",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "rightLink",
+          "label": "Direita: link do botão",
+          "type": "text",
+          "help": "Ex.: /ofertas, /loja, /produto/kit-praia ou um endereço completo. Vazio: abre o WhatsApp da loja (se houver)."
+        },
+        {
+          "key": "rightMessage",
+          "label": "Direita: mensagem pronta do WhatsApp",
+          "type": "text",
+          "optional": true,
+          "help": "Só quando o botão abre o WhatsApp."
+        },
+        {
+          "key": "watermark",
+          "label": "Direita: palavra gigante ao fundo",
+          "type": "text",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "type": "pagehead",
+      "label": "Topo de página",
+      "group": "Topo",
+      "description": "O topo das páginas internas (categorias, sobre, atendimento): caminho, chamada, título e texto, com foto de fundo opcional.",
+      "skeleton": [
+        "@soft eyebrow title:lg text:1"
+      ],
+      "fields": [
+        {
+          "key": "image",
+          "label": "Foto de fundo",
+          "type": "image",
+          "optional": true,
+          "help": "Sem foto, faixa clara."
+        },
+        {
+          "key": "focus",
+          "label": "Foco da foto",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "eyebrow",
+          "label": "Chamada pequena",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "title",
+          "label": "Título",
+          "type": "text",
+          "help": "Entre *asteriscos* sai na cor de destaque. Ex.: Do arremesso à *fisgada*."
+        },
+        {
+          "key": "text",
+          "label": "Texto",
+          "type": "area",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "type": "faq",
+      "label": "Perguntas frequentes",
+      "group": "Contato",
+      "description": "Título, texto e o convite para o WhatsApp à esquerda; as perguntas (abre e fecha) à direita.",
+      "skeleton": [
+        "eyebrow title text:2 button | faq:4"
+      ],
+      "fields": [
+        {
+          "key": "anchor",
+          "label": "Âncora",
+          "type": "text",
+          "optional": true,
+          "help": "Um nome sem espaços (ex.: ofertas) para links como /#ofertas."
+        },
+        {
+          "key": "eyebrow",
+          "label": "Chamada pequena",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "title",
+          "label": "Título",
+          "type": "text",
+          "help": "Entre *asteriscos* sai na cor de destaque. Ex.: Do arremesso à *fisgada*."
+        },
+        {
+          "key": "text",
+          "label": "Texto",
+          "type": "area",
+          "optional": true
+        },
+        {
+          "key": "whatsapp",
+          "label": "Convite para o WhatsApp",
+          "type": "text",
+          "optional": true,
+          "help": "Ex.: Tirar dúvida no WhatsApp. Só aparece se a loja tiver WhatsApp."
+        },
+        {
+          "key": "items",
+          "label": "Perguntas",
+          "type": "items",
+          "min": 1,
+          "max": 12,
+          "itemTitle": "q",
+          "fields": [
+            {
+              "key": "q",
+              "label": "Pergunta",
+              "type": "text"
+            },
+            {
+              "key": "a",
+              "label": "Resposta",
+              "type": "area"
+            }
+          ],
+          "newItem": {
+            "q": "Nova pergunta?",
+            "a": "A resposta."
+          }
+        },
+        {
+          "key": "tone",
+          "label": "Fundo",
+          "type": "select",
+          "options": [
+            {
+              "value": "branco",
+              "label": "Branco"
+            },
+            {
+              "value": "areia",
+              "label": "Areia"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "label": "Texto",
+      "group": "Conteúdo",
+      "description": "Título e parágrafos numa coluna de leitura (sobre, trocas, políticas).",
+      "skeleton": [
+        "@center title text:6"
+      ],
+      "fields": [
+        {
+          "key": "anchor",
+          "label": "Âncora",
+          "type": "text",
+          "optional": true,
+          "help": "Um nome sem espaços (ex.: ofertas) para links como /#ofertas."
+        },
+        {
+          "key": "title",
+          "label": "Título",
+          "type": "text",
+          "help": "Entre *asteriscos* sai na cor de destaque. Ex.: Do arremesso à *fisgada*.",
+          "optional": true
+        },
+        {
+          "key": "body",
+          "label": "Texto",
+          "type": "area"
+        },
+        {
+          "key": "tone",
+          "label": "Fundo",
+          "type": "select",
+          "options": [
+            {
+              "value": "branco",
+              "label": "Branco"
+            },
+            {
+              "value": "areia",
+              "label": "Areia"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "footer",
+      "label": "Rodapé",
+      "group": "Global",
+      "global": true,
+      "description": "A marca e um texto, as redes, duas colunas de links, o atendimento (dos Contatos do site), as formas de pagamento, a linha final e o botão flutuante do WhatsApp. Aparece em todas as páginas.",
+      "skeleton": [
+        "@dark logo text:2 | links:2 | links:2 | text:3"
+      ],
+      "fields": [
+        {
+          "key": "about",
+          "label": "Texto sobre a loja",
+          "type": "area"
+        },
+        {
+          "key": "facebook",
+          "label": "Facebook (endereço)",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "youtube",
+          "label": "YouTube (endereço)",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "col1Title",
+          "label": "Coluna 1: título",
+          "type": "text"
+        },
+        {
+          "key": "col1Links",
+          "label": "Coluna 1: links",
+          "type": "area",
+          "help": "Um por linha: Texto | /endereco"
+        },
+        {
+          "key": "col2Title",
+          "label": "Coluna 2: título",
+          "type": "text"
+        },
+        {
+          "key": "col2Links",
+          "label": "Coluna 2: links",
+          "type": "area",
+          "help": "Um por linha: Texto | /endereco"
+        },
+        {
+          "key": "contactTitle",
+          "label": "Título do atendimento",
+          "type": "text"
+        },
+        {
+          "key": "hours",
+          "label": "Horário",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "paymentsTitle",
+          "label": "Título dos pagamentos",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "payments",
+          "label": "Formas de pagamento",
+          "type": "text",
+          "optional": true,
+          "help": "Separadas por vírgula. Ex.: PIX, Visa, Master, Elo"
+        },
+        {
+          "key": "note",
+          "label": "Linha final",
+          "type": "text",
+          "optional": true,
+          "help": "Ex.: CNPJ 00.000.000/0001-00."
+        },
+        {
+          "key": "floating",
+          "label": "Botão flutuante do WhatsApp",
+          "type": "select",
+          "options": [
+            {
+              "value": "sim",
+              "label": "Mostrar (se a loja tiver WhatsApp)"
+            },
+            {
+              "value": "nao",
+              "label": "Esconder"
+            }
+          ]
+        },
+        {
+          "key": "floatingLabel",
+          "label": "Descrição do botão flutuante",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "floatingMessage",
+          "label": "Mensagem pronta do botão flutuante",
+          "type": "text",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "sectionDefaults": {
+    "header": {
+      "notices": "*Frete grátis* acima de R$ 199\n*5% off* pagando no PIX\nParcele em até *6x* no cartão\nCompra *100% segura*",
+      "logoImage": "",
+      "logo": "",
+      "searchPlaceholder": "Busque por vara, molinete, isca, linha…",
+      "contactLabel": "Atendimento",
+      "typesLabel": "Tipo de pescaria",
+      "types": [
+        {
+          "image": "/_template/img/praia-pescador.jpg",
+          "label": "Praia",
+          "link": "/loja"
+        },
+        {
+          "image": "/_template/img/costao.jpg",
+          "label": "Costeira",
+          "link": "/loja"
+        },
+        {
+          "image": "/_template/img/molinete.jpg",
+          "label": "Oceânica",
+          "link": "/loja"
+        },
+        {
+          "image": "/_template/img/pesqueiro.jpg",
+          "label": "Pesqueiro",
+          "link": "/loja"
+        },
+        {
+          "image": "/_template/img/pier.jpg",
+          "label": "Rio e lago",
+          "link": "/loja"
+        }
+      ],
+      "menu": [
+        {
+          "label": "🔥 Ofertas",
+          "link": "/ofertas",
+          "style": "destaque"
+        },
+        {
+          "label": "Lançamentos",
+          "link": "/lancamentos",
+          "style": "normal"
+        },
+        {
+          "label": "Todos os produtos",
+          "link": "/loja",
+          "style": "normal"
+        },
+        {
+          "label": "Sobre",
+          "link": "/sobre",
+          "style": "normal"
+        }
+      ]
+    },
+    "hero": {
+      "slides": [
+        {
+          "image": "/_template/img/praia-por-do-sol.jpg",
+          "imageAlt": "Pescador arremessando na praia ao pôr do sol",
+          "tag": "Temporada de praia",
+          "title": "Do arremesso à *fisgada*",
+          "text": "Tudo para a sua pescaria, com entrega para todo o Brasil e atendimento de quem entende.",
+          "button": "Ver ofertas",
+          "link": "/ofertas",
+          "button2": "Todos os produtos",
+          "link2": "/loja"
+        },
+        {
+          "image": "/_template/img/barco-corrico.jpg",
+          "imageAlt": "Pescadores num barco ao entardecer",
+          "tag": "Alto-mar",
+          "title": "Prontos para o *alto-mar*",
+          "text": "Equipamento resistente para corrico, jigging e pesca de fundo.",
+          "button": "Ver lançamentos",
+          "link": "/lancamentos",
+          "button2": "",
+          "link2": ""
+        },
+        {
+          "image": "/_template/img/vara-mar.jpg",
+          "imageAlt": "Varas de pesca apontadas para o mar",
+          "tag": "Lançamento",
+          "title": "Novidades na *bancada*",
+          "text": "Chegou coisa nova: confira os lançamentos da semana.",
+          "button": "Conferir",
+          "link": "/lancamentos",
+          "button2": "",
+          "link2": ""
+        }
+      ],
+      "seconds": "6",
+      "badgeTop": "na 1ª compra",
+      "badgeValue": "10%",
+      "badgeBottom": "de desconto"
+    },
+    "perks": {
+      "items": [
+        {
+          "icon": "caminhao",
+          "title": "Entrega no Brasil todo",
+          "text": "Frete calculado no carrinho"
+        },
+        {
+          "icon": "pix",
+          "title": "Desconto no PIX",
+          "text": "Aprovação na hora"
+        },
+        {
+          "icon": "cartao",
+          "title": "Parcele no cartão",
+          "text": "Nas principais bandeiras"
+        },
+        {
+          "icon": "escudo",
+          "title": "Compra segura",
+          "text": "Seus dados protegidos"
+        },
+        {
+          "icon": "troca",
+          "title": "Troca fácil",
+          "text": "Até 7 dias após o recebimento"
+        }
+      ]
+    },
+    "types": {
+      "anchor": "pescarias",
+      "eyebrow": "Monte o seu equipamento",
+      "title": "Qual é a sua *pescaria?*",
+      "more": "Todos os produtos",
+      "moreLink": "/loja",
+      "items": [
+        {
+          "image": "/_template/img/praia-pescador.jpg",
+          "imageAlt": "",
+          "title": "Praia",
+          "subtitle": "Ver produtos",
+          "link": "/loja"
+        },
+        {
+          "image": "/_template/img/costao.jpg",
+          "imageAlt": "",
+          "title": "Costeira",
+          "subtitle": "Ver produtos",
+          "link": "/loja"
+        },
+        {
+          "image": "/_template/img/molinete.jpg",
+          "imageAlt": "",
+          "title": "Oceânica",
+          "subtitle": "Ver produtos",
+          "link": "/loja"
+        },
+        {
+          "image": "/_template/img/pesqueiro.jpg",
+          "imageAlt": "",
+          "title": "Pesqueiro",
+          "subtitle": "Ver produtos",
+          "link": "/loja"
+        },
+        {
+          "image": "/_template/img/pier.jpg",
+          "imageAlt": "",
+          "title": "Rio e lago",
+          "subtitle": "Ver produtos",
+          "link": "/loja"
+        }
+      ]
+    },
+    "deals": {
+      "anchor": "ofertas",
+      "eyebrow": "Só até domingo",
+      "title": "Ofertas da *semana*",
+      "subtitle": "",
+      "products": "",
+      "count": "10",
+      "layout": "carrossel",
+      "ends": "domingo",
+      "endDate": "",
+      "tone": "destaque",
+      "watermark": "OFERTAS"
+    },
+    "duo": {
+      "items": [
+        {
+          "image": "/_template/img/isca.jpg",
+          "imageAlt": "Isca artificial colorida",
+          "focus": "center 30%",
+          "eyebrow": "Lançamento",
+          "title": "Iscas que *trabalham* sozinhas",
+          "text": "Cores e tamanhos para cada pescaria.",
+          "button": "Ver lançamentos",
+          "link": "/lancamentos",
+          "style": "escuro"
+        },
+        {
+          "image": "/_template/img/iscas.jpg",
+          "imageAlt": "Mão segurando uma isca sobre o mar",
+          "focus": "",
+          "eyebrow": "Economize",
+          "title": "Kits *prontos*",
+          "text": "Tudo o que a pescaria pede num pacote só.",
+          "button": "Ver ofertas",
+          "link": "/ofertas",
+          "style": "marca"
+        }
+      ]
+    },
+    "tabs": {
+      "anchor": "vitrine",
+      "eyebrow": "Escolha da galera",
+      "title": "Na caixa de *quem pesca*",
+      "count": "10",
+      "tabs": [
+        {
+          "label": "Mais vendidos",
+          "flag": "Mais vendido",
+          "products": ""
+        },
+        {
+          "label": "Lançamentos",
+          "flag": "Lançamento",
+          "products": ""
+        },
+        {
+          "label": "Destaques",
+          "flag": "",
+          "products": ""
+        }
+      ]
+    },
+    "spotlight": {
+      "anchor": "destaque",
+      "product": "",
+      "oldPrice": "",
+      "seal": "Mais\nvendido",
+      "eyebrow": "Produto em destaque",
+      "title": "",
+      "text": "O favorito de quem pesca com a gente: testado no mar e pronto para usar.",
+      "bullets": [
+        {
+          "label": "Pronto para usar"
+        },
+        {
+          "label": "Materiais resistentes à água salgada"
+        },
+        {
+          "label": "Envio em até 2 dias úteis"
+        }
+      ],
+      "button": "Adicionar ao carrinho",
+      "button2": "Ver detalhes"
+    },
+    "mosaic": {
+      "anchor": "categorias",
+      "eyebrow": "Linha completa",
+      "title": "Compre por *categoria*",
+      "more": "Todos os produtos",
+      "moreLink": "/loja",
+      "items": [
+        {
+          "title": "Iscas",
+          "subtitle": "Artificiais e naturais",
+          "link": "/loja",
+          "product": "",
+          "image": "",
+          "color": "azul",
+          "size": "grande"
+        },
+        {
+          "title": "Linhas",
+          "subtitle": "Monofilamento e multifilamento",
+          "link": "/loja",
+          "product": "",
+          "image": "",
+          "color": "laranja",
+          "size": "normal"
+        },
+        {
+          "title": "Anzóis",
+          "subtitle": "Todos os tamanhos",
+          "link": "/loja",
+          "product": "",
+          "image": "",
+          "color": "amarelo",
+          "size": "normal"
+        },
+        {
+          "title": "Kits",
+          "subtitle": "Prontos para pescar",
+          "link": "/loja",
+          "product": "",
+          "image": "",
+          "color": "marca",
+          "size": "grande"
+        },
+        {
+          "title": "Acessórios",
+          "subtitle": "Para a caixa de pesca",
+          "link": "/loja",
+          "product": "",
+          "image": "",
+          "color": "verde",
+          "size": "normal"
+        },
+        {
+          "title": "Ofertas",
+          "subtitle": "Preço baixo",
+          "link": "/ofertas",
+          "product": "",
+          "image": "",
+          "color": "cinza",
+          "size": "normal"
+        }
+      ]
+    },
+    "band": {
+      "anchor": "",
+      "image": "/_template/img/praia-pescador.jpg",
+      "imageAlt": "",
+      "focus": "center 40%",
+      "eyebrow": "Sobre a {empresa}",
+      "title": "Feito por quem *vive o mar*",
+      "text": "Conte aqui a história da loja: há quanto tempo vocês estão na pesca, o que fabricam ou escolhem a dedo e por que o cliente pode confiar.",
+      "button": "Fale com a gente",
+      "link": "",
+      "button2": "Nossa história",
+      "link2": "/sobre",
+      "stats": [
+        {
+          "value": "+100",
+          "label": "produtos na linha"
+        },
+        {
+          "value": "100%",
+          "label": "testados na pescaria"
+        },
+        {
+          "value": "5",
+          "label": "tipos de pescaria"
+        },
+        {
+          "value": "24h",
+          "label": "para responder"
+        }
+      ]
+    },
+    "rail": {
+      "anchor": "novidades",
+      "eyebrow": "Acabou de chegar",
+      "title": "Novidades na *bancada*",
+      "more": "",
+      "moreLink": "",
+      "products": "",
+      "count": "10",
+      "layout": "carrossel",
+      "flag": "Lançamento",
+      "tone": "branco"
+    },
+    "grid": {
+      "anchor": "",
+      "eyebrow": "",
+      "title": "",
+      "subtitle": "",
+      "products": "",
+      "flag": "",
+      "button": "Ver todos os produtos"
+    },
+    "social": {
+      "anchor": "redes",
+      "eyebrow": "{instagram}",
+      "title": "Pescaria *de verdade*",
+      "instagramButton": "Seguir no Instagram",
+      "youtube": "",
+      "youtubeButton": "YouTube",
+      "photos": [
+        {
+          "image": "/_template/img/pesqueiro.jpg",
+          "imageAlt": "",
+          "link": "",
+          "video": "nao"
+        },
+        {
+          "image": "/_template/img/praia-por-do-sol.jpg",
+          "imageAlt": "",
+          "link": "",
+          "video": "sim"
+        },
+        {
+          "image": "/_template/img/iscas.jpg",
+          "imageAlt": "",
+          "link": "",
+          "video": "nao"
+        },
+        {
+          "image": "/_template/img/barco.jpg",
+          "imageAlt": "",
+          "link": "",
+          "video": "nao"
+        },
+        {
+          "image": "/_template/img/praia-vara.jpg",
+          "imageAlt": "",
+          "link": "",
+          "video": "sim"
+        },
+        {
+          "image": "/_template/img/varas.jpg",
+          "imageAlt": "",
+          "link": "",
+          "video": "nao"
+        }
+      ]
+    },
+    "boxes": {
+      "anchor": "atendimento",
+      "leftEyebrow": "Retire na loja",
+      "leftTitle": "Perto de *você*",
+      "leftText": "Prefere ver de perto? Conte aqui onde ficam a loja e os parceiros.",
+      "chips": "Sua cidade\nCidade vizinha\nLitoral",
+      "leftButton": "Fale com a gente",
+      "leftLink": "",
+      "rightEyebrow": "Atendimento",
+      "rightTitle": "Dúvida na hora de *escolher?*",
+      "rightText": "Conte qual é a sua pescaria e a gente indica o equipamento certo.",
+      "rightButton": "Chamar no WhatsApp",
+      "rightLink": "",
+      "rightMessage": "Olá! Vim pelo site e quero uma indicação de equipamento.",
+      "watermark": "PESCA"
+    },
+    "pagehead": {
+      "image": "",
+      "focus": "",
+      "eyebrow": "",
+      "title": "Nova *página*",
+      "text": ""
+    },
+    "faq": {
+      "anchor": "duvidas",
+      "eyebrow": "Atendimento",
+      "title": "Perguntas *frequentes*",
+      "text": "Não achou a resposta? Fale com a gente.",
+      "whatsapp": "Tirar dúvida no WhatsApp",
+      "items": [
+        {
+          "q": "Qual o prazo de entrega?",
+          "a": "O prazo e o valor do frete aparecem no carrinho, antes de pagar, pelo CEP de entrega."
+        },
+        {
+          "q": "Quais as formas de pagamento?",
+          "a": "PIX, cartão de crédito e boleto, pelo pagamento seguro do site."
+        },
+        {
+          "q": "Posso trocar um produto?",
+          "a": "Sim: você tem até 7 dias depois de receber para pedir a troca ou a devolução."
+        },
+        {
+          "q": "Vocês vendem para lojas?",
+          "a": "Sim! Fale com a gente pelo WhatsApp para conhecer as condições de revenda."
+        }
+      ],
+      "tone": "areia"
+    },
+    "text": {
+      "anchor": "",
+      "title": "",
+      "body": "Escreva aqui o texto da página.",
+      "tone": "branco"
+    },
+    "footer": {
+      "about": "Equipamentos de pesca para quem leva a pescaria a sério. Atendimento de quem entende do assunto.",
+      "facebook": "",
+      "youtube": "",
+      "col1Title": "Loja",
+      "col1Links": "Ofertas | /ofertas\nLançamentos | /lancamentos\nTodos os produtos | /loja\nMinha conta | /minha-conta",
+      "col2Title": "Institucional",
+      "col2Links": "Sobre a loja | /sobre\nAtendimento | /atendimento\nTrocas e devoluções | /atendimento#duvidas",
+      "contactTitle": "Atendimento",
+      "hours": "Seg. a sex., 9h às 18h",
+      "paymentsTitle": "Pagamento",
+      "payments": "PIX, Visa, Master, Elo, Boleto",
+      "note": "",
+      "floating": "sim",
+      "floatingLabel": "Fale no WhatsApp",
+      "floatingMessage": "Olá! Vim pelo site."
+    }
+  },
+  "defaults": {
+    "theme": {
+      "palette": "oceano",
+      "fonts": "barlow"
+    },
+    "pages": [
+      {
+        "title": "Início",
+        "slug": "/",
+        "menu": false,
+        "seoTitle": "",
+        "seoDescription": "",
+        "sections": [
+          "hero",
+          "perks",
+          "types",
+          "deals",
+          "duo",
+          "tabs",
+          "spotlight",
+          "mosaic",
+          "band",
+          "rail",
+          "social",
+          "boxes"
+        ]
+      },
+      {
+        "title": "Ofertas",
+        "slug": "/ofertas",
+        "menu": false,
+        "seoTitle": "",
+        "seoDescription": "",
+        "sections": [
+          {
+            "type": "pagehead",
+            "props": {
+              "image": "/_template/img/barco-corrico.jpg",
+              "eyebrow": "Promoção",
+              "title": "Ofertas da *semana*",
+              "text": "Preço baixo por tempo limitado."
+            }
+          },
+          {
+            "type": "grid",
+            "props": {
+              "flag": "Oferta"
+            }
+          }
+        ]
+      },
+      {
+        "title": "Lançamentos",
+        "slug": "/lancamentos",
+        "menu": false,
+        "seoTitle": "",
+        "seoDescription": "",
+        "sections": [
+          {
+            "type": "pagehead",
+            "props": {
+              "eyebrow": "Acabou de chegar",
+              "title": "*Lançamentos*",
+              "text": "As novidades da loja."
+            }
+          },
+          {
+            "type": "grid",
+            "props": {
+              "flag": "Lançamento"
+            }
+          }
+        ]
+      },
+      {
+        "title": "Sobre",
+        "slug": "/sobre",
+        "menu": false,
+        "seoTitle": "",
+        "seoDescription": "",
+        "sections": [
+          {
+            "type": "pagehead",
+            "props": {
+              "image": "/_template/img/praia-pescador.jpg",
+              "eyebrow": "Quem somos",
+              "title": "Sobre a *{empresa}*",
+              "text": ""
+            }
+          },
+          {
+            "type": "text",
+            "props": {
+              "title": "Nossa *história*",
+              "body": "Conte aqui como a loja começou, o que vocês fazem e o que os torna diferentes."
+            }
+          },
+          "band"
+        ]
+      },
+      {
+        "title": "Atendimento",
+        "slug": "/atendimento",
+        "menu": false,
+        "seoTitle": "",
+        "seoDescription": "",
+        "sections": [
+          {
+            "type": "pagehead",
+            "props": {
+              "eyebrow": "Fale com a gente",
+              "title": "*Atendimento*",
+              "text": "WhatsApp, e-mail e as respostas para as dúvidas mais comuns."
+            }
+          },
+          "faq",
+          "boxes"
+        ]
+      }
+    ],
+    "newPage": [
+      "pagehead",
+      "grid"
+    ]
+  },
+  "variableKeys": [
+    "empresa",
+    "whatsapp",
+    "telefone",
+    "email",
+    "endereco",
+    "instagram"
+  ],
+  "variables": "Os textos aceitam {empresa}, {whatsapp}, {telefone}, {email}, {endereco} e {instagram}: o site mostra os contatos de Loja › Dados da loja › Contatos do site. Nos títulos, o que estiver entre *asteriscos* sai na cor de destaque. Nas vitrines, os produtos são escolhidos pelo endereço (um por linha) e o preço vem sempre atual da loja."
+}
