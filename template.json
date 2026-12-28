@@ -14,6 +14,7 @@
     "Conteúdo",
     "Contato"
   ],
+  "email": {"layout": "FAIXA", "header": "#ffffff", "page": "soft", "accent": "accent", "ink": "ink"},
   "theme": {
     "palettes": [
       {
